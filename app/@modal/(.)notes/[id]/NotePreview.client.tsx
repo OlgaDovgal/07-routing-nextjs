@@ -7,13 +7,19 @@ import Modal from "@/components/Modal/Modal";
 const NotePreviewClient = () => {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data: note } = useQuery({
+  const {
+    data: note,
+    isError,
+    isLoading,
+  } = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
   return (
     <>
+      {isError && <p>Something went wrong.</p>}
+      {isLoading && <p>Loading, please wait...</p>}
       {note && (
         <Modal onClose={() => router.back()}>
           <div className={css.container}>
